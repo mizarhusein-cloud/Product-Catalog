@@ -1,7 +1,6 @@
 import { useLoaderData } from 'react-router-dom'
+import FilterBar from '../components/FilterBar'
 
-// Temporary page to verify the loader output.
-// The filters, breadcrumb, and product grid are built in the next steps.
 function CatalogPage() {
   const { categories, subCategoryOptions, brandOptions, selection, products } = useLoaderData()
 
@@ -9,31 +8,20 @@ function CatalogPage() {
     <main className="mx-auto max-w-5xl p-6">
       <h1 className="text-3xl font-bold text-slate-800">Product Catalog</h1>
 
-      <dl className="mt-6 grid gap-2 text-sm text-slate-700">
-        <div>
-          <dt className="font-semibold">Selection</dt>
-          <dd data-testid="selection">
-            {selection.category?.name ?? '-'} / {selection.subCategory?.name ?? '-'} /{' '}
-            {selection.brand?.name ?? '-'}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold">Category options</dt>
-          <dd>{categories.map((c) => c.name).join(', ')}</dd>
-        </div>
-        <div>
-          <dt className="font-semibold">Sub-category options</dt>
-          <dd>{subCategoryOptions.map((s) => s.name).join(', ') || '(empty)'}</dd>
-        </div>
-        <div>
-          <dt className="font-semibold">Brand options</dt>
-          <dd>{brandOptions.map((b) => b.name).join(', ') || '(empty)'}</dd>
-        </div>
-        <div>
-          <dt className="font-semibold">Products ({products.length})</dt>
-          <dd>{products.map((p) => p.name).join(', ')}</dd>
-        </div>
-      </dl>
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <FilterBar
+          categories={categories}
+          subCategoryOptions={subCategoryOptions}
+          brandOptions={brandOptions}
+          selection={selection}
+        />
+      </div>
+
+      {/* Temporary product list. Replaced by the breadcrumb and product grid in the next step. */}
+      <div className="mt-6 text-sm text-slate-700">
+        <p className="font-semibold">Products ({products.length})</p>
+        <p>{products.map((p) => p.name).join(', ')}</p>
+      </div>
     </main>
   )
 }
