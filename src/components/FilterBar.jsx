@@ -34,8 +34,13 @@ function FilterBar({ categories, subCategoryOptions, brandOptions, selection }) 
     })
   }
 
+  /** Clears every filter: the URL goes back to "/" and the page to its initial state. */
+  const resetFilters = () => setSearchParams(new URLSearchParams())
+
+  const hasActiveFilter = Boolean(valueOf(FILTER_KEYS.category, selection.category))
+
   return (
-    <div className="grid gap-4 sm:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
       <FilterSelect
         id="filter-category"
         name="category"
@@ -63,6 +68,14 @@ function FilterBar({ categories, subCategoryOptions, brandOptions, selection }) 
         value={valueOf(FILTER_KEYS.brand, selection.brand)}
         onChange={(value) => updateFilter(FILTER_KEYS.brand, value)}
       />
+      <button
+        type="button"
+        onClick={resetFilters}
+        disabled={!hasActiveFilter}
+        className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 shadow-sm hover:bg-slate-100 focus:ring-2 focus:ring-indigo-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-3 lg:col-span-1"
+      >
+        Reset Filter
+      </button>
     </div>
   )
 }
