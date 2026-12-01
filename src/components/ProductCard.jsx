@@ -11,12 +11,15 @@ function ProductCard({ product }) {
   const cover = COVER_STYLES[product.categoryName] ?? DEFAULT_COVER
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    // Horizontal card on phones (compact list), vertical card from the `sm` breakpoint up.
+    <article className="flex h-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:flex-col">
       <div
-        className={`flex aspect-4/3 items-center justify-center bg-linear-to-br ${cover}`}
+        className={`flex w-28 shrink-0 items-center justify-center bg-linear-to-br sm:aspect-4/3 sm:w-auto ${cover}`}
         aria-hidden="true"
       >
-        <span className="text-4xl font-bold text-white/90">{product.brandName.charAt(0)}</span>
+        <span className="text-3xl font-bold text-white/90 sm:text-4xl">
+          {product.brandName.charAt(0)}
+        </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-4">

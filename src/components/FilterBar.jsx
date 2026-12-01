@@ -72,7 +72,7 @@ function FilterBar({ categories, subCategoryOptions, brandOptions, selection }) 
         type="button"
         onClick={resetFilters}
         disabled={!hasActiveFilter}
-        className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 shadow-sm hover:bg-slate-100 focus:ring-2 focus:ring-indigo-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-3 lg:col-span-1"
+        className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 shadow-sm hover:bg-slate-100 focus:ring-2 focus:ring-indigo-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-3 sm:justify-self-end lg:col-span-1"
       >
         Reset Filter
       </button>
